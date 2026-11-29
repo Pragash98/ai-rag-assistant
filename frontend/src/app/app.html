@@ -1,0 +1,102 @@
+<div class="app-container">
+  <header class="header">
+    <h1>AI Knowledge Assistant</h1>
+    <p>Ask questions from your uploaded documents</p>
+  </header>
+
+  <main class="main-content">
+    <section class="upload-section">
+      <h2>Upload Documents</h2>
+      <p>Upload PDF, DOCX or TXT files</p>
+      <input type="file" accept=".pdf,.docx,.txt" (change)="onFileSelected($event)" />
+
+      <p>{{ uploadMessage }}</p>
+    </section>
+
+    <section class="chat-section">
+<div class="chat-header">
+
+  <h2>Ask a Question</h2>
+
+  <button
+    class="new-chat-btn"
+    (click)="newChat()">
+    + New Chat
+  </button>
+
+</div>
+
+      <textarea [(ngModel)]="question" placeholder="Ask something about your documents...">
+      </textarea>
+
+      <button (click)="askQuestion()" [disabled]="isLoading">
+        {{ isLoading ? 'Thinking...' : 'Send Question' }}
+      </button>
+
+      <div *ngIf="answer" class="answer-section">
+        <h3>AI Answer</h3>
+
+        <p>{{ answer }}</p>
+
+        <h3>Sources</h3>
+
+        <ul>
+          <li *ngFor="let source of sources">
+            {{ source.filename }} (Chunk {{ source.chunk_index }})
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <h2>Chat History</h2>
+
+      <div *ngIf="chatHistory.length === 0">No chat history available.</div>
+
+      <div *ngFor="let chat of chatHistory" class="history-item">
+<h3>Question</h3>
+
+<button
+  class="history-question"
+  (click)="viewHistoryChat(chat)">
+  {{ chat.question }}
+</button>
+
+        <h3>AI Answer</h3>
+        <p>{{ chat.answer }}</p>
+
+        <div *ngIf="chat.sources?.length">
+          <h3>Sources</h3>
+
+          <ul>
+            <li *ngFor="let source of chat.sources">
+              {{ source.filename }}
+              (Chunk {{ source.chunk_index }})
+            </li>
+          </ul>
+        </div>
+
+        <p class="history-date">
+          {{ chat.created_at | date: 'medium' }}
+        </p>
+      </div>
+    </section>
+
+    <section class="documents-section">
+      <h2>Uploaded Documents</h2>
+
+      <div *ngIf="documents.length === 0">No documents uploaded yet.</div>
+
+      <div *ngFor="let doc of documents" class="document-item">
+        <div>
+          <h3>{{ doc.filename }}</h3>
+
+          <p>File Type: {{ doc.file_type }}</p>
+
+          <p>Chunks: {{ doc.chunk_count }}</p>
+        </div>
+        <button class="delete-btn" (click)="deleteDocument(doc.document_id)">Delete</button>
+      </div>
+    </section>
+  </main>
+</div>

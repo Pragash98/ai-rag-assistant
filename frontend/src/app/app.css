@@ -1,0 +1,182 @@
+
+.app-container {
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  color: #263238;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #607d8b;
+}
+
+.main-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.upload-section,
+.chat-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.upload-section h2,
+.chat-section h2 {
+  color: #263238;
+}
+
+input[type="file"] {
+  margin-top: 15px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  margin-top: 15px;
+  padding: 11px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+
+.documents-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.documents-section h2 {
+  color: #263238;
+  margin-bottom: 20px;
+}
+
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.document-item h3 {
+  margin: 0 0 8px;
+  color: #263238;
+}
+
+.document-item p {
+  margin: 4px 0;
+  color: #607d8b;
+  font-size: 14px;
+}
+.delete-btn {
+  background: #dc2626;
+  padding: 9px 18px;
+  margin-top: 0;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+
+.history-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.history-section h2 {
+  color: #263238;
+  margin-bottom: 20px;
+}
+
+.history-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.history-item h3 {
+  color: #37474f;
+  font-size: 16px;
+}
+
+.history-date {
+  color: #78909c;
+  font-size: 12px;
+  text-align: right;
+}
+
+.history-question {
+  background: transparent;
+  color: #2563eb;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.history-question:hover {
+  background: transparent;
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chat-header h2 {
+  margin: 0;
+}
+
+.new-chat-btn {
+  background: #475569;
+  padding: 9px 16px;
+  margin: 0;
+}
+
+.new-chat-btn:hover {
+  background: #334155;
+}
