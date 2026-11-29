@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class DocumentService {
-  private apiUrl = 'http://127.0.0.1:8001/documents';
+  private apiUrl = 'http://127.0.0.1:8000/documents';
 
   constructor(private http: HttpClient) {}
 

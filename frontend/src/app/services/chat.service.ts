@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ChatService {
 
-  private apiUrl = 'http://127.0.0.1:8001/chat';
+  private apiUrl = 'http://127.0.0.1:8000/chat';
 
   constructor(private http: HttpClient) {}
 
