@@ -83,6 +83,28 @@ An AI-powered Knowledge Assistant that allows users to upload documents and ask 
 \## Architecture
 
 
+flowchart TD
+    A["User"] --> B["Angular Frontend"]
+    B --> C["FastAPI Backend"]
+
+    C --> D["Document Processing"]
+    D --> E["Text Extraction"]
+    E --> F["Text Chunking"]
+    F --> G["Gemini Embeddings"]
+    G --> H[("ChromaDB Vector Store")]
+    D --> I[("MongoDB Atlas<br/>Document Metadata")]
+
+    C --> J["User Question"]
+    J --> K["Question Embedding"]
+    K --> L["Similarity Search"]
+    L --> H
+    H --> M["Relevant Document Chunks"]
+    M --> N["Gemini LLM"]
+    N --> O["Generated Answer + Sources"]
+    O --> B
+    O --> P[("MongoDB Atlas<br/>Chat History")]
+
+
 
 1\. User uploads a document through the Angular frontend.
 
